@@ -7,6 +7,15 @@
     <meta name="description" content="My Developer Portfolio — เว็บไซต์แนะนำตัวและผลงานของกิตติกวิน อาชีวระงับโรค">
     <title>My Developer Portfolio | กิตติกวิน</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            try {
+                const saved = localStorage.getItem('euro_dev_theme');
+                const theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
     <header class="site-header">
@@ -15,11 +24,33 @@
             <span>EURO<span class="brand-accent">.DEV</span></span>
         </a>
 
-        <nav class="site-nav" aria-label="เมนูหลัก">
-            <a href="#about">เกี่ยวกับฉัน</a>
-            <a href="#skills">ทักษะ</a>
-            <a href="#projects">ผลงาน</a>
-        </nav>
+        <div class="header-right">
+            <nav class="site-nav" aria-label="เมนูหลัก">
+                <a href="#about">เกี่ยวกับฉัน</a>
+                <a href="#skills">ทักษะ</a>
+                <a href="#projects">ผลงาน</a>
+            </nav>
+
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+                <span class="theme-toggle-icon" aria-hidden="true">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </span>
+                <span class="theme-toggle-label">โหมดมืด</span>
+            </button>
+        </div>
     </header>
 
     <main>
@@ -34,7 +65,10 @@
                 <div class="hero-actions">
                     <a class="button button-primary" href="#projects">ดูผลงานของฉัน <span aria-hidden="true">↓</span></a>
                     <a class="button button-secondary" href="#about">รู้จักฉัน</a>
+                    <button id="greetingBtn" class="button button-greeting" type="button">👋 ทักทายกิตติกวิน</button>
                 </div>
+                <!-- กล่องแสดงผลลัพธ์การทักทายเมื่อกดปุ่ม -->
+                <div id="greetingMessage" class="greeting-message" aria-live="polite"></div>
             </div>
 
             <div class="hero-visual">
@@ -58,7 +92,7 @@
                 <div class="about-copy">
                     <h3>นักพัฒนาเว็บไซต์มือใหม่</h3>
                     <p>
-                        ผมชื่อ <strong>กิตติกวิน อาชีวระงับโรค</strong> ชื่อเล่น <strong>ยูโร</strong>
+                        ผมชื่อ <strong id="fullname">กิตติกวิน อาชีวระงับโรค</strong> ชื่อเล่น <strong id="nicname">ยูโร</strong>
                         กำลังเรียนรู้การสร้างเว็บไซต์ด้วย HTML, CSS และ JavaScript
                         พร้อมฝึกทำโปรเจกต์เพื่อพัฒนาทักษะและต่อยอดไอเดียของตัวเอง
                     </p>
@@ -71,7 +105,7 @@
                     </div>
                     <div>
                         <dt>รหัสนักเรียน</dt>
-                        <dd>68219010002</dd>
+                        <dd id="studentID">68219010002</dd>
                     </div>
                     <div>
                         <dt>สิ่งที่สนใจ</dt>
@@ -114,36 +148,168 @@
             <div class="section-heading">
                 <p class="eyebrow">03 / SELECTED WORK</p>
                 <h2 id="projects-title">ผลงาน<span>ของฉัน</span></h2>
-                <p>โปรเจกต์ที่ได้ลงมือทำและใช้ฝึกทักษะการพัฒนาเว็บไซต์</p>
+                <p>โปรเจกต์ที่ได้ลงมือทำ คลิกปุ่มเพื่อเปิดทดลองใช้งานจริงได้ทันที</p>
             </div>
 
-            <article class="project-card">
-                <div class="project-preview" aria-hidden="true">
-                    <div class="preview-window">
-                        <div class="preview-toolbar"><i></i><i></i><i></i></div>
-                        <div class="preview-content">
-                            <span class="preview-label">MY PROFILE</span>
-                            <span class="preview-title">Hello, I'm Euro<span>.</span></span>
-                            <span class="preview-line"></span>
-                            <span class="preview-button">Explore my page ↗</span>
+            <!-- หมวดหมู่ผลงาน / Category Filter Controls -->
+            <div class="project-filters" role="group" aria-label="กรองผลงานตามหมวดหมู่">
+                <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+                    ทั้งหมด <span class="filter-count">4</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="website" aria-pressed="false">
+                    เว็บไซต์ <span class="filter-count">2</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false">
+                    เว็บแอปพลิเคชัน <span class="filter-count">1</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="mini-project" aria-pressed="false">
+                    มินิโปรเจกต์ <span class="filter-count">1</span>
+                </button>
+            </div>
+
+            <div class="projects-list" id="projectsGrid">
+                <!-- โปรเจกต์ที่ 1: เว็บไซต์ส่วนตัว -->
+                <article class="project-card" data-category="website">
+                    <div class="project-preview preview-profile" aria-hidden="true">
+                        <div class="preview-window">
+                            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+                            <div class="preview-content">
+                                <span class="preview-label">MY PROFILE</span>
+                                <span class="preview-title">Hello, I'm Euro<span>.</span></span>
+                                <span class="preview-line"></span>
+                                <button class="preview-button open-modal-btn" type="button" data-modal="profile-modal" aria-label="เปิดดูข้อมูลบัตรโปรไฟล์">Explore my page ↗</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="project-copy">
-                    <p class="project-type">PERSONAL WEBSITE</p>
-                    <h3>My Developer Profile</h3>
-                    <p>
-                        เว็บไซต์แนะนำตัวที่รวบรวมข้อมูลส่วนตัว ทักษะที่สนใจ
-                        และผลงานไว้ในหน้าเดียว พร้อมเมนูนำทางไปยังแต่ละส่วน
-                    </p>
-                    <ul class="project-tags" aria-label="เทคโนโลยีที่ใช้">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>Responsive</li>
-                    </ul>
-                </div>
-                <span class="project-number" aria-hidden="true">01</span>
-            </article>
+                    <div class="project-copy">
+                        <p class="project-type">PERSONAL WEBSITE</p>
+                        <h3>My Developer Profile</h3>
+                        <p>
+                            เว็บไซต์แนะนำตัวที่รวบรวมข้อมูลส่วนตัว ทักษะที่สนใจ
+                            และผลงานไว้ในหน้าเดียว พร้อมระบบสลับโหมด Light และ Dark Mode
+                        </p>
+                        <ul class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>Responsive</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="button button-primary project-run-btn open-modal-btn" type="button" data-modal="profile-modal">
+                                👤 ดูบัตรโปรไฟล์จำลอง ↗
+                            </button>
+                        </div>
+                    </div>
+                    <span class="project-number" aria-hidden="true">01</span>
+                </article>
+
+                <!-- โปรเจกต์ที่ 2: เว็บแอปพลิเคชันแบบทดสอบ -->
+                <article class="project-card" data-category="webapp">
+                    <div class="project-preview preview-webapp" aria-hidden="true">
+                        <div class="preview-window">
+                            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+                            <div class="preview-content">
+                                <span class="preview-label">WEB APP</span>
+                                <span class="preview-title">Quiz Master<span>.</span></span>
+                                <span class="preview-line"></span>
+                                <button class="preview-button open-modal-btn" type="button" data-modal="quiz-modal" aria-label="เริ่มทำแบบทดสอบจริง">Start Quiz ↗</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">WEB APPLICATION</p>
+                        <h3>Interactive Quiz App</h3>
+                        <p>
+                            เว็บแอปพลิเคชันทำแบบทดสอบความรู้ มีระบบจับเวลา คำนวณคะแนนอัตโนมัติ
+                            และแสดงผลลัพธ์แบบเรียลไทม์
+                        </p>
+                        <ul class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                            <li>JavaScript</li>
+                            <li>DOM API</li>
+                            <li>Interactive UI</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="button button-primary project-run-btn open-modal-btn" type="button" data-modal="quiz-modal">
+                                🎮 ทดลองทำ Quiz จริง ↗
+                            </button>
+                        </div>
+                    </div>
+                    <span class="project-number" aria-hidden="true">02</span>
+                </article>
+
+                <!-- โปรเจกต์ที่ 3: เว็บไซต์ร้านกาแฟ -->
+                <article class="project-card" data-category="website">
+                    <div class="project-preview preview-cafe" aria-hidden="true">
+                        <div class="preview-window">
+                            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+                            <div class="preview-content">
+                                <span class="preview-label">LANDING PAGE</span>
+                                <span class="preview-title">Aroma Cafe<span>.</span></span>
+                                <span class="preview-line"></span>
+                                <button class="preview-button open-modal-btn" type="button" data-modal="cafe-modal" aria-label="ดูเมนูร้านกาแฟและสั่งซื้อ">View Menu ↗</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">COMMERCIAL WEBSITE</p>
+                        <h3>Aroma Coffee & Bakery</h3>
+                        <p>
+                            หน้าแลนดิ้งเพจร้านกาแฟสไตล์มินิมอล ออกแบบการจัดวางเมนูแนะนำ
+                            และระบบทดลองสั่งซื้อเครื่องดื่มคำนวณราคารวมสด
+                        </p>
+                        <ul class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                            <li>HTML5</li>
+                            <li>CSS Grid</li>
+                            <li>Responsive</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="button button-primary project-run-btn open-modal-btn" type="button" data-modal="cafe-modal">
+                                ☕ เปิดดูเมนู & สั่งกาแฟจริง ↗
+                            </button>
+                        </div>
+                    </div>
+                    <span class="project-number" aria-hidden="true">03</span>
+                </article>
+
+                <!-- โปรเจกต์ที่ 4: มินิโปรเจกต์เครื่องคิดเลข -->
+                <article class="project-card" data-category="mini-project">
+                    <div class="project-preview preview-calc" aria-hidden="true">
+                        <div class="preview-window">
+                            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+                            <div class="preview-content">
+                                <span class="preview-label">UTILITY TOOL</span>
+                                <span class="preview-title">Smart Calc<span>.</span></span>
+                                <span class="preview-line"></span>
+                                <button class="preview-button open-modal-btn" type="button" data-modal="calc-modal" aria-label="เปิดเครื่องคิดเลขจริง">Calculate ↗</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-copy">
+                        <p class="project-type">MINI PROJECT</p>
+                        <h3>Smart Calculator & Converter</h3>
+                        <p>
+                            เครื่องมือคำนวณและแปลงหน่วยออนไลน์ กดปุ่มคิดเลขบวกลบคูณหารได้จริง
+                            พร้อมระบบแปลงหน่วยวัด
+                        </p>
+                        <ul class="project-tags" aria-label="เทคโนโลยีที่ใช้">
+                            <li>JavaScript</li>
+                            <li>Math Functions</li>
+                            <li>Clean Layout</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="button button-primary project-run-btn open-modal-btn" type="button" data-modal="calc-modal">
+                                🧮 ใช้งานเครื่องคิดเลขจริง ↗
+                            </button>
+                        </div>
+                    </div>
+                    <span class="project-number" aria-hidden="true">04</span>
+                </article>
+            </div>
+
+            <!-- ข้อความกรณีไม่พบผลงาน -->
+            <p id="emptyProjectsNotice" class="empty-projects-notice" hidden>
+                ไม่พบผลงานในหมวดหมู่นี้
+            </p>
         </section>
     </main>
 
@@ -157,5 +323,20 @@
             <small>© 2026 กิตติกวิน อาชีวระงับโรค</small>
         </div>
     </footer>
+
+    <!-- Interactive Live Demo Modal Dialog -->
+    <div id="appModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modalTitle">หน้าต่างทดลองใช้งาน</h3>
+                <button id="modalCloseBtn" class="modal-close-btn" type="button" aria-label="ปิดหน้าต่าง">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- เนื้อหาจะถูกแทรกแบบ Dynamic ผ่าน JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
