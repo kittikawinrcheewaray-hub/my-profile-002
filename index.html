@@ -29,6 +29,8 @@
                 <a href="#about">เกี่ยวกับฉัน</a>
                 <a href="#skills">ทักษะ</a>
                 <a href="#projects">ผลงาน</a>
+                <a href="#estimator">ประเมินราคา</a>
+                <a class="nav-register" href="register.html">สมัครสมาชิก</a>
             </nav>
 
             <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
@@ -57,6 +59,11 @@
         <section class="hero section-shell" id="home" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <p class="eyebrow"><span class="status-dot"></span> นักเรียนที่สนใจการพัฒนาเว็บไซต์</p>
+                <!-- ข้อความต้อนรับผู้เข้าชมเว็บไซต์จาก prompt() -->
+                <div id="visitorWelcome" class="visitor-welcome" aria-live="polite">
+                    <span id="visitorWelcomeText">ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของฉัน</span>
+                    <button id="changeVisitorBtn" class="visitor-edit-btn" type="button">✏️ เปลี่ยนชื่อ</button>
+                </div>
                 <h1 id="hero-title">สวัสดีครับ<br>ผมชื่อ <span>กิตติกวิน</span></h1>
                 <p class="hero-description">
                     ยินดีต้อนรับสู่พื้นที่รวบรวมเรื่องราว ทักษะที่กำลังเรียนรู้
@@ -311,6 +318,46 @@
                 ไม่พบผลงานในหมวดหมู่นี้
             </p>
         </section>
+
+        <!-- ส่วนที่ 2: ระบบประมาณการค่าบริการพัฒนาเว็บไซต์ -->
+        <section class="content-section section-shell" id="estimator" aria-labelledby="estimator-title">
+            <div class="section-heading">
+                <p class="eyebrow">04 / COST ESTIMATOR</p>
+                <h2 id="estimator-title">ประมาณการ<span>ค่าบริการพัฒนาเว็บไซต์</span></h2>
+                <p>คำนวณงบประมาณเบื้องต้นสำหรับการพัฒนาเว็บไซต์ อัตราค่าบริการหน้าละ 500 บาท</p>
+            </div>
+
+            <div class="estimator-card">
+                <div class="estimator-info">
+                    <span class="estimator-rate-badge">อัตราค่าบริการ: 500 บาท / หน้า</span>
+                    <h3>คำนวณค่าบริการตามจำนวนหน้าเว็บไซต์</h3>
+                    <p>
+                        กดปุ่มด้านล่างเพื่อกรอกจำนวนหน้าเว็บไซต์ที่ต้องการ ระบบจะแปลงข้อมูลเป็นตัวเลขและคำนวณค่าบริการทั้งหมดให้อัตโนมัติ
+                    </p>
+                    <div class="estimator-actions">
+                        <button id="estimateCostBtn" class="button button-primary" type="button">
+                            🧮 กรอกจำนวนหน้าเพื่อคำนวณราคา
+                        </button>
+                    </div>
+                    <p id="estimatorNote" class="estimator-note" aria-live="polite"></p>
+                </div>
+
+                <dl class="estimator-summary">
+                    <div class="estimator-stat">
+                        <dt>ราคาต่อหน้า</dt>
+                        <dd>500 บาท</dd>
+                    </div>
+                    <div class="estimator-stat">
+                        <dt>จำนวนหน้าที่ต้องการ</dt>
+                        <dd><span id="estimatedPages">-</span> หน้า</dd>
+                    </div>
+                    <div class="estimator-stat estimator-stat-total">
+                        <dt>ค่าบริการรวมทั้งหมด</dt>
+                        <dd><span id="estimatedTotal">-</span> บาท</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -337,6 +384,8 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

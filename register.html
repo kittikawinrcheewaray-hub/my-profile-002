@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172a">
+    <meta name="description" content="สมัครสมาชิก — เว็บไซต์ Portfolio ของกิตติกวิน อาชีวระงับโรค">
+    <title>สมัครสมาชิก | EURO.DEV</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            try {
+                const saved = localStorage.getItem('euro_dev_theme');
+                const theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html#home" aria-label="กลับไปหน้าหลัก">
+            <span class="brand-mark">&lt;/&gt;</span>
+            <span>EURO<span class="brand-accent">.DEV</span></span>
+        </a>
+
+        <div class="header-right">
+            <nav class="site-nav" aria-label="เมนูหลัก">
+                <a href="index.html#about">เกี่ยวกับฉัน</a>
+                <a href="index.html#skills">ทักษะ</a>
+                <a href="index.html#projects">ผลงาน</a>
+                <a href="index.html#estimator">ประเมินราคา</a>
+                <a class="nav-register active" href="register.html" aria-current="page">สมัครสมาชิก</a>
+            </nav>
+
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+                <span class="theme-toggle-icon" aria-hidden="true">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </span>
+                <span class="theme-toggle-label">โหมดมืด</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section register-section section-shell" aria-labelledby="register-title">
+            <div class="section-heading">
+                <p class="eyebrow">REGISTER / สมัครสมาชิก</p>
+                <h1 id="register-title">สมัคร<span>สมาชิก</span></h1>
+                <p>กรอกข้อมูลให้ครบถ้วนเพื่อลงทะเบียนเข้าใช้งานบนเว็บไซต์ Portfolio ของกิตติกวิน</p>
+            </div>
+
+            <div class="register-card">
+                <form id="registerForm" class="register-form" action="#" method="post">
+                    <div class="form-grid">
+                        <!-- 1. ชื่อ-นามสกุล -->
+                        <div class="form-group">
+                            <label class="form-label" for="regFullName">
+                                ชื่อ-นามสกุล <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="regFullName"
+                                name="fullName"
+                                placeholder="เช่น กิตติกวิน อาชีวระงับโรค"
+                                required
+                            >
+                        </div>
+
+                        <!-- 2. อีเมล -->
+                        <div class="form-group">
+                            <label class="form-label" for="regEmail">
+                                อีเมล <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="email"
+                                id="regEmail"
+                                name="email"
+                                placeholder="example@email.com"
+                                required
+                            >
+                        </div>
+
+                        <!-- 3. รหัสผ่าน -->
+                        <div class="form-group">
+                            <label class="form-label" for="regPassword">
+                                รหัสผ่าน <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="regPassword"
+                                name="password"
+                                placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัวอักษร"
+                                minlength="6"
+                                required
+                            >
+                        </div>
+
+                        <!-- 4. เบอร์โทรศัพท์ -->
+                        <div class="form-group">
+                            <label class="form-label" for="regPhone">
+                                เบอร์โทรศัพท์ <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="tel"
+                                id="regPhone"
+                                name="phone"
+                                placeholder="08X-XXX-XXXX"
+                                pattern="[0-9\-]{9,12}"
+                                required
+                            >
+                        </div>
+
+                        <!-- 5. วันเดือนปีเกิด -->
+                        <div class="form-group">
+                            <label class="form-label" for="regBirthdate">
+                                วันเดือนปีเกิด <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="date"
+                                id="regBirthdate"
+                                name="birthdate"
+                                required
+                            >
+                        </div>
+
+                        <!-- 8. ระดับการศึกษา -->
+                        <div class="form-group">
+                            <label class="form-label" for="regEducation">
+                                ระดับการศึกษา <span class="required-mark">*</span>
+                            </label>
+                            <select class="form-control" id="regEducation" name="education" required>
+                                <option value="" disabled selected>-- เลือกระดับการศึกษา --</option>
+                                <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                                <option value="มัธยมศึกษาตอนปลาย">มัธยมศึกษาตอนปลาย</option>
+                                <option value="ปวช. / ปวส.">ปวช. / ปวส.</option>
+                                <option value="ปริญญาตรี">ปริญญาตรี</option>
+                                <option value="สูงกว่าปริญญาตรี">สูงกว่าปริญญาตรี</option>
+                            </select>
+                        </div>
+
+                        <!-- 6. เพศ (radio) -->
+                        <div class="form-group form-group-full">
+                            <label class="form-label" for="genderMale">
+                                เพศ <span class="required-mark">*</span>
+                            </label>
+                            <div class="choice-group" role="radiogroup" aria-label="เพศ">
+                                <label class="choice-pill" for="genderMale">
+                                    <input type="radio" id="genderMale" name="gender" value="ชาย" required>
+                                    <span>ชาย</span>
+                                </label>
+                                <label class="choice-pill" for="genderFemale">
+                                    <input type="radio" id="genderFemale" name="gender" value="หญิง">
+                                    <span>หญิง</span>
+                                </label>
+                                <label class="choice-pill" for="genderOther">
+                                    <input type="radio" id="genderOther" name="gender" value="ไม่ระบุ">
+                                    <span>ไม่ระบุ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 7. งานอดิเรก (checkbox) -->
+                        <div class="form-group form-group-full">
+                            <label class="form-label" for="hobbyCoding">
+                                งานอดิเรก (เลือกได้มากกว่า 1 ข้อ)
+                            </label>
+                            <div class="choice-group">
+                                <label class="choice-pill" for="hobbyCoding">
+                                    <input type="checkbox" id="hobbyCoding" name="hobbies" value="เขียนโค้ด (Coding)">
+                                    <span>เขียนโค้ด (Coding)</span>
+                                </label>
+                                <label class="choice-pill" for="hobbyDesign">
+                                    <input type="checkbox" id="hobbyDesign" name="hobbies" value="ออกแบบกราฟิก / UI">
+                                    <span>ออกแบบกราฟิก / UI</span>
+                                </label>
+                                <label class="choice-pill" for="hobbyGaming">
+                                    <input type="checkbox" id="hobbyGaming" name="hobbies" value="เล่นเกม">
+                                    <span>เล่นเกม</span>
+                                </label>
+                                <label class="choice-pill" for="hobbyMusic">
+                                    <input type="checkbox" id="hobbyMusic" name="hobbies" value="ฟังเพลง / อ่านหนังสือ">
+                                    <span>ฟังเพลง / อ่านหนังสือ</span>
+                                </label>
+                                <label class="choice-pill" for="hobbySport">
+                                    <input type="checkbox" id="hobbySport" name="hobbies" value="เล่นกีฬา">
+                                    <span>เล่นกีฬา</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button button-primary" type="submit">✅ สมัครสมาชิก</button>
+                        <button class="button button-secondary" type="reset">🔄 ล้างข้อมูล</button>
+                        <a class="button button-secondary" href="index.html">← กลับหน้าหลัก</a>
+                    </div>
+
+                    <div id="registerStatus" class="register-status" aria-live="polite" hidden></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="section-shell footer-inner">
+            <a class="brand" href="index.html#home" aria-label="กลับไปหน้าหลัก">
+                <span class="brand-mark">&lt;/&gt;</span>
+                <span>EURO<span class="brand-accent">.DEV</span></span>
+            </a>
+            <p>สร้างด้วยความตั้งใจและกำลังเรียนรู้ทุกวัน</p>
+            <small>© 2026 กิตติกวิน อาชีวระงับโรค</small>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

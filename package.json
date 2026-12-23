@@ -1,0 +1,25 @@
+{
+  "name": "my-profile-002",
+  "version": "1.0.0",
+  "description": "- **ชื่อ-นามสกุล:** นายกิตติกวิน อาชีวระงับโรค\r - **รหัสนักศึกษา:** 68219010002\r - **ชื่อเล่น:** ยูโร",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kittikawinrcheewaray-hub/my-profile-002.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kittikawinrcheewaray-hub/my-profile-002/issues"
+  },
+  "homepage": "https://github.com/kittikawinrcheewaray-hub/my-profile-002#readme",
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

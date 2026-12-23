@@ -614,3 +614,151 @@ function renderCalcModal() {
         });
     });
 }
+
+// ==========================================
+// 5. Visitor Welcome Prompt (Part 1)
+// ==========================================
+const visitorWelcomeText = document.getElementById('visitorWelcomeText');
+const changeVisitorBtn = document.getElementById('changeVisitorBtn');
+let visitorName = '';
+
+function renderVisitorWelcome(name) {
+    if (!visitorWelcomeText) return;
+
+    if (name) {
+        visitorWelcomeText.textContent = `ยินดีต้อนรับคุณ ${name} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
+    } else {
+        visitorWelcomeText.textContent = 'ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของฉัน';
+    }
+}
+
+function askVisitorName() {
+    const inputName = prompt('กรุณากรอกชื่อของคุณ เพื่อรับข้อความต้อนรับ:', visitorName);
+    if (inputName !== null && inputName.trim() !== '') {
+        visitorName = inputName.trim();
+    }
+    renderVisitorWelcome(visitorName);
+}
+
+if (changeVisitorBtn) {
+    changeVisitorBtn.addEventListener('click', askVisitorName);
+}
+
+if (visitorWelcomeText) {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(askVisitorName, 150);
+        });
+    } else {
+        setTimeout(askVisitorName, 150);
+    }
+}
+
+// ==========================================
+// 6. Website Cost Estimator (Part 2)
+// ==========================================
+const PRICE_PER_PAGE = 500;
+const estimateCostBtn = document.getElementById('estimateCostBtn');
+const estimatedPagesEl = document.getElementById('estimatedPages');
+const estimatedTotalEl = document.getElementById('estimatedTotal');
+const estimatorNoteEl = document.getElementById('estimatorNote');
+
+function estimateWebsiteCost() {
+    const rawPages = prompt(`กรุณากรอกจำนวนหน้าเว็บไซต์ที่ต้องการ (หน้าละ ${PRICE_PER_PAGE} บาท):`, '5');
+
+    if (rawPages === null) {
+        if (estimatorNoteEl) {
+            estimatorNoteEl.className = 'estimator-note';
+            estimatorNoteEl.textContent = 'ยกเลิกการกรอกจำนวนหน้า';
+        }
+        return;
+    }
+
+    const trimmedPages = rawPages.trim();
+    const pageCount = Number(trimmedPages);
+
+    if (trimmedPages === '' || Number.isNaN(pageCount) || pageCount <= 0) {
+        if (estimatorNoteEl) {
+            estimatorNoteEl.className = 'estimator-note is-error';
+            estimatorNoteEl.textContent = 'กรุณากรอกจำนวนหน้าเป็นตัวเลขที่มากกว่า 0 ครับ';
+        }
+        return;
+    }
+
+    const totalCost = pageCount * PRICE_PER_PAGE;
+
+    if (estimatedPagesEl) {
+        estimatedPagesEl.textContent = pageCount.toLocaleString('th-TH');
+    }
+    if (estimatedTotalEl) {
+        estimatedTotalEl.textContent = totalCost.toLocaleString('th-TH');
+    }
+    if (estimatorNoteEl) {
+        estimatorNoteEl.className = 'estimator-note is-success';
+        estimatorNoteEl.textContent = `คำนวณสำเร็จ: ${pageCount.toLocaleString('th-TH')} หน้า × ${PRICE_PER_PAGE} บาท = ${totalCost.toLocaleString('th-TH')} บาท`;
+    }
+}
+
+if (estimateCostBtn) {
+    estimateCostBtn.addEventListener('click', estimateWebsiteCost);
+}
+
+// ==========================================
+// 7. Member Registration Form (register.html)
+// ==========================================
+const registerForm = document.getElementById('registerForm');
+const registerStatus = document.getElementById('registerStatus');
+
+if (registerForm && registerStatus) {
+    registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(registerForm);
+        const fullName = String(formData.get('fullName') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
+        const birthdate = String(formData.get('birthdate') || '').trim();
+        const gender = String(formData.get('gender') || '').trim();
+        const education = String(formData.get('education') || '').trim();
+        const hobbies = formData.getAll('hobbies').map((item) => String(item));
+
+        registerStatus.replaceChildren();
+
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = `✓ สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullName}`;
+
+        const detailEl = document.createElement('p');
+        const hobbyText = hobbies.length > 0 ? hobbies.join(', ') : 'ไม่ได้ระบุ';
+        detailEl.textContent = `อีเมล: ${email} | โทร: ${phone} | วันเกิด: ${birthdate} | เพศ: ${gender} | การศึกษา: ${education} | งานอดิเรก: ${hobbyText}`;
+
+        registerStatus.append(titleEl, detailEl);
+        registerStatus.hidden = false;
+    });
+
+    registerForm.addEventListener('reset', () => {
+        registerStatus.hidden = true;
+        registerStatus.replaceChildren();
+    });
+}
+
+// ==========================================
+// 8. Supabase Connection Test
+// ==========================================
+window.testConnection = async function testConnection() {
+    try {
+        const { data, error } = await window.supabaseClient
+            .from('profiles')
+            .select('id, full_name, nickname, bio')
+            .order('id', { ascending: true })
+            .limit(1)
+            .maybeSingle();
+        if (error) throw error;
+        if (!data) return console.warn("⚠ ไม่พบแถวที่อ่านได้ใน profiles");
+        console.log("✅ เชื่อมต่อ Supabase สำเร็จ");
+        console.log("✅ อ่านข้อมูลจากตาราง profiles สำเร็จ");
+        console.log(data);
+    } catch (error) {
+        console.error("❌ เชื่อมต่อหรืออ่านข้อมูลไม่สำเร็จ", error.message);
+    }
+};
+window.testConnection();
