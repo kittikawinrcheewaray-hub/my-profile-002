@@ -64,7 +64,7 @@
             </div>
 
             <div class="register-card">
-                <form id="registerForm" class="register-form" action="#" method="post">
+                <form id="registerForm" class="register-form" action="#" method="post" novalidate>
                     <div class="form-grid">
                         <!-- 1. ชื่อ-นามสกุล -->
                         <div class="form-group">
@@ -76,13 +76,32 @@
                                 type="text"
                                 id="regFullName"
                                 name="fullName"
+                                maxlength="150"
                                 placeholder="เช่น กิตติกวิน อาชีวระงับโรค"
                                 required
                             >
+                            <p class="field-error" id="errorFullName" aria-live="polite"></p>
                         </div>
 
-                        <!-- 2. อีเมล -->
+                        <!-- 2. ชื่อเล่น -->
                         <div class="form-group">
+                            <label class="form-label" for="regNickname">
+                                ชื่อเล่น <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="text"
+                                id="regNickname"
+                                name="nickname"
+                                maxlength="60"
+                                placeholder="เช่น ยูโร"
+                                required
+                            >
+                            <p class="field-error" id="errorNickname" aria-live="polite"></p>
+                        </div>
+
+                        <!-- 3. อีเมล -->
+                        <div class="form-group form-group-full">
                             <label class="form-label" for="regEmail">
                                 อีเมล <span class="required-mark">*</span>
                             </label>
@@ -94,9 +113,10 @@
                                 placeholder="example@email.com"
                                 required
                             >
+                            <p class="field-error" id="errorEmail" aria-live="polite"></p>
                         </div>
 
-                        <!-- 3. รหัสผ่าน -->
+                        <!-- 4. รหัสผ่าน -->
                         <div class="form-group">
                             <label class="form-label" for="regPassword">
                                 รหัสผ่าน <span class="required-mark">*</span>
@@ -106,16 +126,34 @@
                                 type="password"
                                 id="regPassword"
                                 name="password"
-                                placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัวอักษร"
-                                minlength="6"
+                                placeholder="กรอกรหัสผ่านอย่างน้อย 8 ตัวอักษร"
+                                minlength="8"
                                 required
                             >
+                            <p class="field-error" id="errorPassword" aria-live="polite"></p>
                         </div>
 
-                        <!-- 4. เบอร์โทรศัพท์ -->
+                        <!-- 5. ยืนยันรหัสผ่าน -->
+                        <div class="form-group">
+                            <label class="form-label" for="regConfirmPassword">
+                                ยืนยันรหัสผ่าน <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="regConfirmPassword"
+                                name="confirmPassword"
+                                placeholder="กรอกรหัสผ่านอีกครั้งให้ตรงกัน"
+                                minlength="8"
+                                required
+                            >
+                            <p class="field-error" id="errorConfirmPassword" aria-live="polite"></p>
+                        </div>
+
+                        <!-- 6. เบอร์โทรศัพท์ -->
                         <div class="form-group">
                             <label class="form-label" for="regPhone">
-                                เบอร์โทรศัพท์ <span class="required-mark">*</span>
+                                เบอร์โทรศัพท์
                             </label>
                             <input
                                 class="form-control"
@@ -123,32 +161,29 @@
                                 id="regPhone"
                                 name="phone"
                                 placeholder="08X-XXX-XXXX"
-                                pattern="[0-9\-]{9,12}"
-                                required
                             >
                         </div>
 
-                        <!-- 5. วันเดือนปีเกิด -->
+                        <!-- 7. วันเดือนปีเกิด -->
                         <div class="form-group">
                             <label class="form-label" for="regBirthdate">
-                                วันเดือนปีเกิด <span class="required-mark">*</span>
+                                วันเดือนปีเกิด
                             </label>
                             <input
                                 class="form-control"
                                 type="date"
                                 id="regBirthdate"
                                 name="birthdate"
-                                required
                             >
                         </div>
 
                         <!-- 8. ระดับการศึกษา -->
-                        <div class="form-group">
+                        <div class="form-group form-group-full">
                             <label class="form-label" for="regEducation">
-                                ระดับการศึกษา <span class="required-mark">*</span>
+                                ระดับการศึกษา
                             </label>
-                            <select class="form-control" id="regEducation" name="education" required>
-                                <option value="" disabled selected>-- เลือกระดับการศึกษา --</option>
+                            <select class="form-control" id="regEducation" name="education">
+                                <option value="" selected>-- เลือกระดับการศึกษา --</option>
                                 <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
                                 <option value="มัธยมศึกษาตอนปลาย">มัธยมศึกษาตอนปลาย</option>
                                 <option value="ปวช. / ปวส.">ปวช. / ปวส.</option>
@@ -157,14 +192,14 @@
                             </select>
                         </div>
 
-                        <!-- 6. เพศ (radio) -->
+                        <!-- 9. เพศ (radio) -->
                         <div class="form-group form-group-full">
                             <label class="form-label" for="genderMale">
-                                เพศ <span class="required-mark">*</span>
+                                เพศ
                             </label>
                             <div class="choice-group" role="radiogroup" aria-label="เพศ">
                                 <label class="choice-pill" for="genderMale">
-                                    <input type="radio" id="genderMale" name="gender" value="ชาย" required>
+                                    <input type="radio" id="genderMale" name="gender" value="ชาย">
                                     <span>ชาย</span>
                                 </label>
                                 <label class="choice-pill" for="genderFemale">
@@ -178,7 +213,7 @@
                             </div>
                         </div>
 
-                        <!-- 7. งานอดิเรก (checkbox) -->
+                        <!-- 10. งานอดิเรก (checkbox) -->
                         <div class="form-group form-group-full">
                             <label class="form-label" for="hobbyCoding">
                                 งานอดิเรก (เลือกได้มากกว่า 1 ข้อ)
@@ -209,8 +244,8 @@
                     </div>
 
                     <div class="form-actions">
-                        <button class="button button-primary" type="submit">✅ สมัครสมาชิก</button>
-                        <button class="button button-secondary" type="reset">🔄 ล้างข้อมูล</button>
+                        <button id="registerSubmitBtn" class="button button-primary" type="submit">✅ สมัครสมาชิก</button>
+                        <button id="registerResetBtn" class="button button-secondary" type="reset">🔄 ล้างข้อมูล</button>
                         <a class="button button-secondary" href="index.html">← กลับหน้าหลัก</a>
                     </div>
 
@@ -231,6 +266,9 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
     <script src="script.js"></script>
+    <script src="register.js"></script>
 </body>
 </html>

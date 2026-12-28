@@ -704,45 +704,7 @@ if (estimateCostBtn) {
 }
 
 // ==========================================
-// 7. Member Registration Form (register.html)
-// ==========================================
-const registerForm = document.getElementById('registerForm');
-const registerStatus = document.getElementById('registerStatus');
-
-if (registerForm && registerStatus) {
-    registerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const formData = new FormData(registerForm);
-        const fullName = String(formData.get('fullName') || '').trim();
-        const email = String(formData.get('email') || '').trim();
-        const phone = String(formData.get('phone') || '').trim();
-        const birthdate = String(formData.get('birthdate') || '').trim();
-        const gender = String(formData.get('gender') || '').trim();
-        const education = String(formData.get('education') || '').trim();
-        const hobbies = formData.getAll('hobbies').map((item) => String(item));
-
-        registerStatus.replaceChildren();
-
-        const titleEl = document.createElement('strong');
-        titleEl.textContent = `✓ สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullName}`;
-
-        const detailEl = document.createElement('p');
-        const hobbyText = hobbies.length > 0 ? hobbies.join(', ') : 'ไม่ได้ระบุ';
-        detailEl.textContent = `อีเมล: ${email} | โทร: ${phone} | วันเกิด: ${birthdate} | เพศ: ${gender} | การศึกษา: ${education} | งานอดิเรก: ${hobbyText}`;
-
-        registerStatus.append(titleEl, detailEl);
-        registerStatus.hidden = false;
-    });
-
-    registerForm.addEventListener('reset', () => {
-        registerStatus.hidden = true;
-        registerStatus.replaceChildren();
-    });
-}
-
-// ==========================================
-// 8. Supabase Connection Test
+// 7. Supabase Connection Test
 // ==========================================
 window.testConnection = async function testConnection() {
     try {
